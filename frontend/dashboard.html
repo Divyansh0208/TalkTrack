@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Talk Track | Meeting Intelligence</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">Talk Track</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#" class="btn-outline">Dashboard</a>
+  </nav>
+</header>
+
+<div class="dashboard-container">
+
+  <h2>Meeting Intelligence Dashboard</h2>
+
+  <!-- ================= CREATE MEETING ================= -->
+  <section class="dashboard-card">
+    <h3>➕ Create New Meeting</h3>
+
+    <label>Meeting Title</label>
+    <input id="title" placeholder="e.g. Project Sync Meeting">
+
+    <label>Participants (comma separated)</label>
+    <input id="participants" placeholder="Garvit, Delena, Jawla">
+
+    <label>Meeting Transcript</label>
+    <textarea id="transcript" rows="6"
+      placeholder="Paste or type meeting transcript here..."></textarea>
+
+    <button onclick="createMeeting()">Create Meeting</button>
+    <div class="loader" id="createLoader">⏳ Creating meeting...</div>
+
+    <pre id="result"></pre>
+  </section>
+
+  <!-- ================= MEETING ID ================= -->
+  <section class="dashboard-card">
+    <h3>🔑 Use Meeting ID</h3>
+
+    <label>Meeting ID</label>
+    <input id="meetingId" placeholder="Meeting ID will auto-fill here">
+  </section>
+
+  <!-- ================= ATTENDANCE ================= -->
+  <section class="dashboard-card">
+    <h3>👥 Attendance Intelligence</h3>
+
+    <button onclick="fetchAttendance()">View Attendance</button>
+    <div class="loader" id="attLoader">⏳ Fetching attendance...</div>
+
+    <div class="chart-container">
+      <canvas id="attendanceChart"></canvas>
+    </div>
+
+    <pre id="attendanceOutput"></pre>
+  </section>
+
+  <!-- ================= SUMMARY ================= -->
+  <section class="dashboard-card">
+    <h3>📝 Summary & MOM Generator</h3>
+
+    <select id="type">
+      <option value="both">Summary + MOM</option>
+      <option value="summary">Summary Only</option>
+      <option value="mom">MOM Only</option>
+    </select>
+
+    <button onclick="generateOutput()">Generate</button>
+    <div class="loader" id="genLoader">⏳ Generating output...</div>
+
+    <pre id="output"></pre>
+  </section>
+
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

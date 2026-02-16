@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Meeting Intelligence</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+
+<div class="page-container">
+  <div class="card-large">
+
+    <h2>Meeting Intelligence</h2>
+
+    <!-- MEETING ID -->
+    <label>Meeting ID</label>
+    <input id="meetingId" placeholder="Paste Meeting ID">
+
+    <!-- ================= ATTENDANCE SECTION ================= -->
+    <div class="section">
+      <h3>👥 Attendance Intelligence</h3>
+
+      <button onclick="fetchAttendance()">View Attendance</button>
+      <div class="loader" id="attLoader">⏳ Fetching attendance...</div>
+
+      <!-- CHART -->
+      <div class="chart-container">
+        <canvas id="attendanceChart"></canvas>
+      </div>
+
+      <!-- ATTENDANCE OUTPUT -->
+      <pre id="attendanceOutput"></pre>
+    </div>
+
+    <!-- ================= SUMMARY SECTION ================= -->
+    <div class="section">
+      <h3>📝 Summary & MOM Generator</h3>
+
+      <select id="type">
+        <option value="both">Summary + MOM</option>
+        <option value="summary">Summary Only</option>
+        <option value="mom">MOM Only</option>
+      </select>
+
+      <button onclick="generateOutput()">Generate</button>
+      <div class="loader" id="genLoader">⏳ Generating...</div>
+
+      <!-- SUMMARY OUTPUT -->
+      <pre id="output"></pre>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
